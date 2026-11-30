@@ -1,0 +1,1035 @@
+{
+  "cases": [
+    {
+      "name": "mission_1_sequence",
+      "board": {
+        "board_size": 5,
+        "width": 5,
+        "height": 5,
+        "start_x": 0,
+        "start_y": 4,
+        "start_direction": 0,
+        "goal_x": 0,
+        "goal_y": 1,
+        "obstacles": [],
+        "collectibles": [],
+        "allowed_blocks": [
+          "forward",
+          "left",
+          "right",
+          "hello"
+        ],
+        "required_blocks": [],
+        "max_blocks": 100,
+        "max_instructions": 1000,
+        "max_loop_iterations": 100,
+        "max_nesting_depth": 6,
+        "step_delay_ms": 360
+      },
+      "program": [
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        }
+      ],
+      "expected": {
+        "correct": true,
+        "x": 0,
+        "y": 1,
+        "direction": 0,
+        "collected_count": 0,
+        "instruction_count": 3,
+        "hit_boundary": false,
+        "hit_obstacle": false
+      }
+    },
+    {
+      "name": "mission_2_obstacle_detour",
+      "board": {
+        "board_size": 5,
+        "width": 5,
+        "height": 5,
+        "start_x": 0,
+        "start_y": 4,
+        "start_direction": 0,
+        "goal_x": 2,
+        "goal_y": 2,
+        "obstacles": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          }
+        ],
+        "collectibles": [],
+        "allowed_blocks": [
+          "forward",
+          "left",
+          "right",
+          "hello"
+        ],
+        "required_blocks": [],
+        "max_blocks": 100,
+        "max_instructions": 1000,
+        "max_loop_iterations": 100,
+        "max_nesting_depth": 6,
+        "step_delay_ms": 360
+      },
+      "program": [
+        {
+          "type": "right"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "left"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        }
+      ],
+      "expected": {
+        "correct": true,
+        "x": 2,
+        "y": 2,
+        "direction": 0,
+        "collected_count": 0,
+        "instruction_count": 6,
+        "hit_boundary": false,
+        "hit_obstacle": false
+      }
+    },
+    {
+      "name": "mission_3_collect_all",
+      "board": {
+        "board_size": 5,
+        "width": 5,
+        "height": 5,
+        "start_x": 0,
+        "start_y": 4,
+        "start_direction": 0,
+        "goal_x": 3,
+        "goal_y": 1,
+        "obstacles": [
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 2
+          }
+        ],
+        "collectibles": [
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 1
+          }
+        ],
+        "allowed_blocks": [
+          "forward",
+          "left",
+          "right",
+          "hello"
+        ],
+        "required_blocks": [],
+        "max_blocks": 100,
+        "max_instructions": 1000,
+        "max_loop_iterations": 100,
+        "max_nesting_depth": 6,
+        "step_delay_ms": 360
+      },
+      "program": [
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "right"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        }
+      ],
+      "expected": {
+        "correct": true,
+        "x": 3,
+        "y": 1,
+        "direction": 1,
+        "collected_count": 3,
+        "instruction_count": 7,
+        "hit_boundary": false,
+        "hit_obstacle": false
+      }
+    },
+    {
+      "name": "mission_4_repeat_staircase",
+      "board": {
+        "board_size": 5,
+        "width": 5,
+        "height": 5,
+        "start_x": 0,
+        "start_y": 4,
+        "start_direction": 0,
+        "goal_x": 4,
+        "goal_y": 0,
+        "obstacles": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 3
+          }
+        ],
+        "collectibles": [],
+        "allowed_blocks": [
+          "forward",
+          "left",
+          "right",
+          "repeat"
+        ],
+        "required_blocks": [
+          "repeat"
+        ],
+        "max_blocks": 5,
+        "max_instructions": 1000,
+        "max_loop_iterations": 100,
+        "max_nesting_depth": 6,
+        "step_delay_ms": 360
+      },
+      "program": [
+        {
+          "type": "repeat",
+          "count": 4,
+          "body": [
+            {
+              "type": "forward"
+            },
+            {
+              "type": "right"
+            },
+            {
+              "type": "forward"
+            },
+            {
+              "type": "left"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "correct": true,
+        "x": 4,
+        "y": 0,
+        "direction": 0,
+        "collected_count": 0,
+        "instruction_count": 20,
+        "hit_boundary": false,
+        "hit_obstacle": false
+      }
+    },
+    {
+      "name": "mission_5_while_conditional",
+      "board": {
+        "board_size": 5,
+        "width": 5,
+        "height": 5,
+        "start_x": 0,
+        "start_y": 4,
+        "start_direction": 0,
+        "goal_x": 4,
+        "goal_y": 0,
+        "obstacles": [
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "collectibles": [
+          {
+            "x": 4,
+            "y": 0
+          }
+        ],
+        "allowed_blocks": [
+          "forward",
+          "left",
+          "right",
+          "if",
+          "if_else",
+          "while"
+        ],
+        "required_blocks": [
+          "while",
+          "if_else"
+        ],
+        "max_blocks": 5,
+        "max_instructions": 1000,
+        "max_loop_iterations": 100,
+        "max_nesting_depth": 6,
+        "step_delay_ms": 360
+      },
+      "program": [
+        {
+          "type": "while",
+          "condition": "items_remaining",
+          "body": [
+            {
+              "type": "if_else",
+              "condition": "path_ahead",
+              "body": [
+                {
+                  "type": "forward"
+                }
+              ],
+              "else_body": [
+                {
+                  "type": "right"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "correct": true,
+        "x": 4,
+        "y": 0,
+        "direction": 1,
+        "collected_count": 1,
+        "instruction_count": 28,
+        "hit_boundary": false,
+        "hit_obstacle": false
+      }
+    },
+    {
+      "name": "boundary_stops_at_last_valid_position",
+      "board": {
+        "board_size": 5,
+        "width": 5,
+        "height": 5,
+        "start_x": 0,
+        "start_y": 4,
+        "start_direction": 0,
+        "goal_x": 0,
+        "goal_y": 1,
+        "obstacles": [],
+        "collectibles": [],
+        "allowed_blocks": [
+          "forward",
+          "left",
+          "right",
+          "hello",
+          "repeat",
+          "if",
+          "if_else",
+          "while"
+        ],
+        "required_blocks": [],
+        "max_blocks": 100,
+        "max_instructions": 1000,
+        "max_loop_iterations": 100,
+        "max_nesting_depth": 6,
+        "step_delay_ms": 360
+      },
+      "program": [
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "right"
+        }
+      ],
+      "expected": {
+        "correct": false,
+        "x": 0,
+        "y": 0,
+        "direction": 0,
+        "collected_count": 0,
+        "instruction_count": 5,
+        "hit_boundary": true,
+        "hit_obstacle": false
+      }
+    },
+    {
+      "name": "obstacle_stops_before_remaining_blocks",
+      "board": {
+        "board_size": 5,
+        "width": 5,
+        "height": 5,
+        "start_x": 0,
+        "start_y": 4,
+        "start_direction": 0,
+        "goal_x": 0,
+        "goal_y": 1,
+        "obstacles": [
+          {
+            "x": 0,
+            "y": 2
+          }
+        ],
+        "collectibles": [],
+        "allowed_blocks": [
+          "forward",
+          "left",
+          "right",
+          "hello",
+          "repeat",
+          "if",
+          "if_else",
+          "while"
+        ],
+        "required_blocks": [],
+        "max_blocks": 100,
+        "max_instructions": 1000,
+        "max_loop_iterations": 100,
+        "max_nesting_depth": 6,
+        "step_delay_ms": 360
+      },
+      "program": [
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "right"
+        }
+      ],
+      "expected": {
+        "correct": false,
+        "x": 0,
+        "y": 3,
+        "direction": 0,
+        "collected_count": 0,
+        "instruction_count": 2,
+        "hit_boundary": false,
+        "hit_obstacle": true
+      }
+    },
+    {
+      "name": "goal_without_all_items_fails",
+      "board": {
+        "board_size": 5,
+        "width": 5,
+        "height": 5,
+        "start_x": 0,
+        "start_y": 4,
+        "start_direction": 0,
+        "goal_x": 0,
+        "goal_y": 1,
+        "obstacles": [],
+        "collectibles": [
+          {
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "allowed_blocks": [
+          "forward",
+          "left",
+          "right",
+          "hello",
+          "repeat",
+          "if",
+          "if_else",
+          "while"
+        ],
+        "required_blocks": [],
+        "max_blocks": 100,
+        "max_instructions": 1000,
+        "max_loop_iterations": 100,
+        "max_nesting_depth": 6,
+        "step_delay_ms": 360
+      },
+      "program": [
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        }
+      ],
+      "expected": {
+        "correct": false,
+        "x": 0,
+        "y": 1,
+        "direction": 0,
+        "collected_count": 0,
+        "instruction_count": 3,
+        "hit_boundary": false,
+        "hit_obstacle": false
+      }
+    },
+    {
+      "name": "empty_true_while_hits_per_loop_limit",
+      "board": {
+        "board_size": 5,
+        "width": 5,
+        "height": 5,
+        "start_x": 0,
+        "start_y": 4,
+        "start_direction": 0,
+        "goal_x": 0,
+        "goal_y": 1,
+        "obstacles": [],
+        "collectibles": [],
+        "allowed_blocks": [
+          "forward",
+          "left",
+          "right",
+          "hello",
+          "repeat",
+          "if",
+          "if_else",
+          "while"
+        ],
+        "required_blocks": [],
+        "max_blocks": 100,
+        "max_instructions": 1000,
+        "max_loop_iterations": 3,
+        "max_nesting_depth": 6,
+        "step_delay_ms": 360
+      },
+      "program": [
+        {
+          "type": "while",
+          "condition": "path_ahead",
+          "body": []
+        }
+      ],
+      "expected": {
+        "correct": false,
+        "x": 0,
+        "y": 4,
+        "direction": 0,
+        "collected_count": 0,
+        "instruction_count": 4,
+        "hit_boundary": false,
+        "hit_obstacle": false
+      }
+    },
+    {
+      "name": "empty_repeat_hits_per_loop_limit",
+      "board": {
+        "board_size": 5,
+        "width": 5,
+        "height": 5,
+        "start_x": 0,
+        "start_y": 4,
+        "start_direction": 0,
+        "goal_x": 0,
+        "goal_y": 1,
+        "obstacles": [],
+        "collectibles": [],
+        "allowed_blocks": [
+          "forward",
+          "left",
+          "right",
+          "hello",
+          "repeat",
+          "if",
+          "if_else",
+          "while"
+        ],
+        "required_blocks": [],
+        "max_blocks": 100,
+        "max_instructions": 1000,
+        "max_loop_iterations": 2,
+        "max_nesting_depth": 6,
+        "step_delay_ms": 360
+      },
+      "program": [
+        {
+          "type": "repeat",
+          "count": 4,
+          "body": []
+        }
+      ],
+      "expected": {
+        "correct": false,
+        "x": 0,
+        "y": 4,
+        "direction": 0,
+        "collected_count": 0,
+        "instruction_count": 2,
+        "hit_boundary": false,
+        "hit_obstacle": false
+      }
+    },
+    {
+      "name": "nested_program_hits_instruction_limit",
+      "board": {
+        "board_size": 5,
+        "width": 5,
+        "height": 5,
+        "start_x": 0,
+        "start_y": 4,
+        "start_direction": 0,
+        "goal_x": 0,
+        "goal_y": 1,
+        "obstacles": [],
+        "collectibles": [],
+        "allowed_blocks": [
+          "forward",
+          "left",
+          "right",
+          "hello",
+          "repeat",
+          "if",
+          "if_else",
+          "while"
+        ],
+        "required_blocks": [],
+        "max_blocks": 100,
+        "max_instructions": 5,
+        "max_loop_iterations": 100,
+        "max_nesting_depth": 6,
+        "step_delay_ms": 360
+      },
+      "program": [
+        {
+          "type": "repeat",
+          "count": 20,
+          "body": [
+            {
+              "type": "hello"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "correct": false,
+        "x": 0,
+        "y": 4,
+        "direction": 0,
+        "collected_count": 0,
+        "instruction_count": 5,
+        "hit_boundary": false,
+        "hit_obstacle": false
+      }
+    },
+    {
+      "name": "blocked_and_boundary_relative_sensors",
+      "board": {
+        "board_size": 5,
+        "width": 5,
+        "height": 5,
+        "start_x": 0,
+        "start_y": 4,
+        "start_direction": 0,
+        "goal_x": 0,
+        "goal_y": 4,
+        "obstacles": [
+          {
+            "x": 0,
+            "y": 3
+          }
+        ],
+        "collectibles": [],
+        "allowed_blocks": [
+          "forward",
+          "left",
+          "right",
+          "hello",
+          "repeat",
+          "if",
+          "if_else",
+          "while"
+        ],
+        "required_blocks": [],
+        "max_blocks": 100,
+        "max_instructions": 1000,
+        "max_loop_iterations": 100,
+        "max_nesting_depth": 6,
+        "step_delay_ms": 360
+      },
+      "program": [
+        {
+          "type": "if_else",
+          "condition": "path_ahead",
+          "body": [
+            {
+              "type": "forward"
+            }
+          ],
+          "else_body": [
+            {
+              "type": "right"
+            }
+          ]
+        },
+        {
+          "type": "if",
+          "condition": "path_left",
+          "body": [
+            {
+              "type": "hello"
+            }
+          ]
+        },
+        {
+          "type": "if",
+          "condition": "path_right",
+          "body": [
+            {
+              "type": "forward"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "correct": true,
+        "x": 0,
+        "y": 4,
+        "direction": 1,
+        "collected_count": 0,
+        "instruction_count": 4,
+        "hit_boundary": false,
+        "hit_obstacle": false
+      }
+    },
+    {
+      "name": "open_relative_sensors",
+      "board": {
+        "board_size": 5,
+        "width": 5,
+        "height": 5,
+        "start_x": 0,
+        "start_y": 4,
+        "start_direction": 1,
+        "goal_x": 0,
+        "goal_y": 4,
+        "obstacles": [],
+        "collectibles": [],
+        "allowed_blocks": [
+          "forward",
+          "left",
+          "right",
+          "hello",
+          "repeat",
+          "if",
+          "if_else",
+          "while"
+        ],
+        "required_blocks": [],
+        "max_blocks": 100,
+        "max_instructions": 1000,
+        "max_loop_iterations": 100,
+        "max_nesting_depth": 6,
+        "step_delay_ms": 360
+      },
+      "program": [
+        {
+          "type": "if",
+          "condition": "path_left",
+          "body": [
+            {
+              "type": "left"
+            }
+          ]
+        },
+        {
+          "type": "if",
+          "condition": "path_right",
+          "body": [
+            {
+              "type": "right"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "correct": true,
+        "x": 0,
+        "y": 4,
+        "direction": 1,
+        "collected_count": 0,
+        "instruction_count": 4,
+        "hit_boundary": false,
+        "hit_obstacle": false
+      }
+    },
+    {
+      "name": "required_control_in_unexecuted_branch",
+      "board": {
+        "board_size": 5,
+        "width": 5,
+        "height": 5,
+        "start_x": 0,
+        "start_y": 4,
+        "start_direction": 0,
+        "goal_x": 0,
+        "goal_y": 1,
+        "obstacles": [],
+        "collectibles": [],
+        "allowed_blocks": [
+          "forward",
+          "left",
+          "right",
+          "hello",
+          "repeat",
+          "if",
+          "if_else",
+          "while"
+        ],
+        "required_blocks": [
+          "repeat"
+        ],
+        "max_blocks": 100,
+        "max_instructions": 1000,
+        "max_loop_iterations": 100,
+        "max_nesting_depth": 6,
+        "step_delay_ms": 360
+      },
+      "program": [
+        {
+          "type": "if",
+          "condition": "goal_reached",
+          "body": [
+            {
+              "type": "repeat",
+              "count": 1,
+              "body": [
+                {
+                  "type": "hello"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        }
+      ],
+      "expected": {
+        "correct": false,
+        "x": 0,
+        "y": 1,
+        "direction": 0,
+        "collected_count": 0,
+        "instruction_count": 4,
+        "hit_boundary": false,
+        "hit_obstacle": false
+      }
+    },
+    {
+      "name": "start_and_goal_pickups_and_tile_sensors",
+      "board": {
+        "board_size": 5,
+        "width": 5,
+        "height": 5,
+        "start_x": 0,
+        "start_y": 4,
+        "start_direction": 0,
+        "goal_x": 0,
+        "goal_y": 1,
+        "obstacles": [],
+        "collectibles": [
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 1
+          }
+        ],
+        "allowed_blocks": [
+          "forward",
+          "left",
+          "right",
+          "hello",
+          "repeat",
+          "if",
+          "if_else",
+          "while"
+        ],
+        "required_blocks": [],
+        "max_blocks": 100,
+        "max_instructions": 1000,
+        "max_loop_iterations": 100,
+        "max_nesting_depth": 6,
+        "step_delay_ms": 360
+      },
+      "program": [
+        {
+          "type": "if",
+          "condition": "item_here",
+          "body": [
+            {
+              "type": "hello"
+            }
+          ]
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "forward"
+        },
+        {
+          "type": "if",
+          "condition": "goal_reached",
+          "body": [
+            {
+              "type": "hello"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "correct": true,
+        "x": 0,
+        "y": 1,
+        "direction": 0,
+        "collected_count": 2,
+        "instruction_count": 7,
+        "hit_boundary": false,
+        "hit_obstacle": false
+      }
+    }
+  ]
+}
+
