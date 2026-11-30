@@ -38,7 +38,7 @@
 
 ## Unduh & instal
 
-Berkas instalasi yang diterbitkan tersedia di halaman **[GitHub Releases](../../releases)**. Unduh APK untuk Android atau arsip Windows untuk komputer 64-bit. Jika belum ada berkas rilis, ikuti langkah build dari source di bawah.
+Jika APK dan arsip Windows sudah diterbitkan, unduh dari halaman **[GitHub Releases](../../releases)**. Repository saat ini berisi source dan belum menyediakan installer siap pakai; untuk memasang sekarang, build aplikasi sendiri dengan langkah di bawah.
 
 ### Android
 
