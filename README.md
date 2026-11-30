@@ -38,11 +38,11 @@
 
 ## Unduh & instal
 
-Jika APK dan arsip Windows sudah diterbitkan, unduh dari halaman **[GitHub Releases](../../releases)**. Repository saat ini berisi source dan belum menyediakan installer siap pakai; untuk memasang sekarang, build aplikasi sendiri dengan langkah di bawah.
+APK Android untuk pengujian tersedia pada **[GitHub Release v1.0.0](https://github.com/arjunsujarwo/SIPAPIN-Mobile-Apk-Flutter/releases/tag/v1.0.0-android-testing.1)**. Paket instalasi Windows belum diterbitkan. Untuk Windows, atau jika ingin membangun APK sendiri, ikuti langkah build dari source di bawah.
 
 ### Android
 
-1. Unduh APK dari halaman Releases ke perangkat Android.
+1. [Unduh APK SIPAPIN v1.0.0 (testing)](https://github.com/arjunsujarwo/SIPAPIN-Mobile-Apk-Flutter/releases/download/v1.0.0-android-testing.1/app-release.apk) ke perangkat Android.
 2. Buka APK. Jika diminta, izinkan instalasi aplikasi dari sumber tersebut.
 3. Setelah instalasi, buka **SIPAPIN**.
 
@@ -50,12 +50,11 @@ Untuk membuat APK sendiri, lihat [Build Android](#build-android).
 
 ### Windows
 
-1. Unduh dan ekstrak arsip Windows dari halaman Releases.
-2. Jalankan `si_learning.exe` dari folder hasil ekstrak. Jangan pindahkan executable terpisah dari file pendampingnya.
+Arsip Windows belum tersedia di Releases. Untuk menjalankan aplikasi, buat build lokal mengikuti [Build Windows](#build-windows). Jika arsip Windows diterbitkan nanti, ekstrak seluruh isinya dan jalankan `si_learning.exe` tanpa memisahkannya dari file pendamping.
 
 Untuk membuat build Windows sendiri, lihat [Build Windows](#build-windows).
 
-> **Catatan rilis:** APK untuk distribusi publik perlu ditandatangani dengan release key milik penerbit. Jangan membagikan keystore atau password signing ke repository.
+> **Catatan APK:** APK di atas adalah **pre-release untuk pengujian**, ditandatangani dengan Android Debug certificate dan memakai application ID contoh `com.example.si_learning`. APK ini bukan build produksi atau Play Store. Jangan gunakan signing key debug untuk rilis publik; jangan membagikan keystore maupun password signing.
 
 ## Mulai mengembangkan
 
@@ -148,6 +147,7 @@ npm run test:arena
 - Menyatukan Ruang Belajar, dashboard admin, dan enam kategori Arena Game.
 - Menambahkan progres dan XP berbasis server serta pengelolaan konten.
 - Mendukung build untuk Android dan Windows.
+- Menyediakan APK Android testing melalui GitHub Releases.
 
 ## Berkontribusi
 
