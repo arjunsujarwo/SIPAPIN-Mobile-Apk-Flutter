@@ -38,7 +38,7 @@
 
 ## Unduh & instal
 
-APK Android untuk pengujian tersedia pada **[GitHub Release v1.0.0](https://github.com/arjunsujarwo/SIPAPIN-Mobile-Apk-Flutter/releases/tag/v1.0.0-android-testing.1)**. Paket instalasi Windows belum diterbitkan. Untuk Windows, atau jika ingin membangun APK sendiri, ikuti langkah build dari source di bawah.
+Build pengujian Android dan Windows tersedia pada **[GitHub Release v1.0.0](https://github.com/arjunsujarwo/SIPAPIN-Mobile-Apk-Flutter/releases/tag/v1.0.0-android-testing.1)**. Pilih berkas sesuai platform Anda.
 
 ### Android
 
@@ -50,11 +50,13 @@ Untuk membuat APK sendiri, lihat [Build Android](#build-android).
 
 ### Windows
 
-Arsip Windows belum tersedia di Releases. Untuk menjalankan aplikasi, buat build lokal mengikuti [Build Windows](#build-windows). Jika arsip Windows diterbitkan nanti, ekstrak seluruh isinya dan jalankan `si_learning.exe` tanpa memisahkannya dari file pendamping.
+1. [Unduh paket Windows SIPAPIN v1.0.0 (testing)](https://github.com/arjunsujarwo/SIPAPIN-Mobile-Apk-Flutter/releases/download/v1.0.0-android-testing.1/SIPAPIN-Windows-v1.0.0-testing.zip).
+2. Ekstrak ZIP ke folder pilihan Anda.
+3. Jalankan `si_learning.exe` dari folder hasil ekstrak. Biarkan file dan folder pendamping tetap bersama executable.
 
 Untuk membuat build Windows sendiri, lihat [Build Windows](#build-windows).
 
-> **Catatan APK:** APK di atas adalah **pre-release untuk pengujian**, ditandatangani dengan Android Debug certificate dan memakai application ID contoh `com.example.si_learning`. APK ini bukan build produksi atau Play Store. Jangan gunakan signing key debug untuk rilis publik; jangan membagikan keystore maupun password signing.
+> **Catatan:** Kedua paket ini adalah **pre-release untuk pengujian**. APK Android ditandatangani dengan Android Debug certificate dan memakai application ID contoh `com.example.si_learning`; paket ini bukan untuk Play Store atau produksi.
 
 ## Mulai mengembangkan
 
@@ -147,7 +149,7 @@ npm run test:arena
 - Menyatukan Ruang Belajar, dashboard admin, dan enam kategori Arena Game.
 - Menambahkan progres dan XP berbasis server serta pengelolaan konten.
 - Mendukung build untuk Android dan Windows.
-- Menyediakan APK Android testing melalui GitHub Releases.
+- Menyediakan paket Android APK dan Windows ZIP untuk pengujian melalui GitHub Releases.
 
 ## Berkontribusi
 
