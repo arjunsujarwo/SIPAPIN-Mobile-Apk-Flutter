@@ -164,25 +164,10 @@ class _StudentNavigationShellState extends State<StudentNavigationShell> {
                   : _openNotifications,
               icon: const Icon(Icons.notifications_none_outlined),
             ),
-          if (!isDesktop)
+          if (isDesktop)
             Padding(
-              padding: const EdgeInsets.only(left: 4, right: 16),
-              child: IconButton(
-                tooltip: 'Buka profil',
-                onPressed: () => _selectDestination(5),
-                icon: CircleAvatar(
-                  radius: 16,
-                  backgroundColor: const Color(0xFFE5EDFF),
-                  child: Text(
-                    _initials(profile.fullName),
-                    style: const TextStyle(
-                      color: StudentPalette.navy,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ),
+              padding: const EdgeInsets.only(right: 16),
+              child: _StudentHeaderAvatar(profile: profile),
             ),
         ],
       ),
@@ -1177,4 +1162,42 @@ String _initials(String name) {
       .split(RegExp(r'\s+'))
       .where((word) => word.isNotEmpty);
   return words.take(2).map((word) => word[0].toUpperCase()).join();
+}
+
+class _StudentHeaderAvatar extends StatelessWidget {
+  const _StudentHeaderAvatar({required this.profile});
+
+  final UserProfile profile;
+
+  @override
+  Widget build(BuildContext context) {
+    final avatarUrl = profile.avatarUrl?.trim();
+    final fallback = CircleAvatar(
+      radius: 16,
+      backgroundColor: const Color(0xFFE5EDFF),
+      child: Text(
+        _initials(profile.fullName),
+        style: const TextStyle(
+          color: StudentPalette.navy,
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+
+    return Semantics(
+      label: 'Foto profil ${profile.fullName}',
+      child: avatarUrl == null || avatarUrl.isEmpty
+          ? fallback
+          : ClipOval(
+              child: Image.network(
+                avatarUrl,
+                width: 32,
+                height: 32,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => fallback,
+              ),
+            ),
+    );
+  }
 }

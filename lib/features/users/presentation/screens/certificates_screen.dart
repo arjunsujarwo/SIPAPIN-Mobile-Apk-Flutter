@@ -317,7 +317,7 @@ class _CertificatesScreenState extends State<CertificatesScreen> {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.download_outlined, size: 20),
-              label: Text(busy ? 'Menyiapkan PDF...' : 'Unduh ringkasan'),
+              label: Text(busy ? 'Menyiapkan PDF...' : 'Unduh sertifikat'),
             );
             if (stacked) {
               return Column(

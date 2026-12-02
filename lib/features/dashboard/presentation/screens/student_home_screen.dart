@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/widgets/student_learning_ui.dart';
 import '../../../auth/domain/models/user_profile.dart';
+import '../../../courses/presentation/providers/course_provider.dart';
 import '../../domain/models/student_learning_data.dart';
 import '../providers/student_learning_provider.dart';
 
@@ -90,13 +91,14 @@ class StudentHomeScreen extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            IconButton.outlined(
-                              tooltip: 'Perbarui beranda',
-                              onPressed: learning.isLoading
-                                  ? null
-                                  : learning.loadDashboard,
-                              icon: const Icon(Icons.refresh_rounded),
-                            ),
+                            if (MediaQuery.sizeOf(context).width >= 850)
+                              IconButton.outlined(
+                                tooltip: 'Perbarui beranda',
+                                onPressed: learning.isLoading
+                                    ? null
+                                    : learning.loadDashboard,
+                                icon: const Icon(Icons.refresh_rounded),
+                              ),
                           ],
                         ),
                         const SizedBox(height: 22),
@@ -485,12 +487,56 @@ class _SectionHeading extends StatelessWidget {
   );
 }
 
-class _HomeCourseCard extends StatelessWidget {
+class _HomeCourseCard extends StatefulWidget {
   const _HomeCourseCard({required this.enrollment, required this.onOpen});
   final StudentCourseEnrollment enrollment;
   final VoidCallback onOpen;
+
+  @override
+  State<_HomeCourseCard> createState() => _HomeCourseCardState();
+}
+
+class _HomeCourseCardState extends State<_HomeCourseCard> {
+  Future<String?>? _thumbnailUrl;
+  DateTime? _thumbnailRequestedAt;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadThumbnail();
+  }
+
+  @override
+  void didUpdateWidget(covariant _HomeCourseCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.enrollment.thumbnailUrl != widget.enrollment.thumbnailUrl ||
+        (_thumbnailRequestedAt != null &&
+            DateTime.now().difference(_thumbnailRequestedAt!) >=
+                const Duration(minutes: 45))) {
+      _loadThumbnail();
+    }
+  }
+
+  void _loadThumbnail() {
+    final path = widget.enrollment.thumbnailUrl?.trim();
+    _thumbnailRequestedAt = DateTime.now();
+    if (path == null || path.isEmpty) {
+      _thumbnailUrl = null;
+      return;
+    }
+
+    final uri = Uri.tryParse(path);
+    if (uri != null && (uri.scheme == 'http' || uri.scheme == 'https')) {
+      _thumbnailUrl = Future.value(path);
+      return;
+    }
+
+    _thumbnailUrl = context.read<CourseProvider?>()?.getThumbnailUrl(path);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final enrollment = widget.enrollment;
     final done = enrollment.progressPercent >= 100;
     return Card(
       margin: EdgeInsets.zero,
@@ -500,9 +546,13 @@ class _HomeCourseCard extends StatelessWidget {
         children: [
           SizedBox(
             height: 120,
-            child: StudentCourseVisual(
-              title: enrollment.courseTitle,
-              categoryName: enrollment.categoryName,
+            child: FutureBuilder<String?>(
+              future: _thumbnailUrl,
+              builder: (context, snapshot) => StudentCourseVisual(
+                title: enrollment.courseTitle,
+                categoryName: enrollment.categoryName,
+                thumbnailUrl: snapshot.data,
+              ),
             ),
           ),
           Padding(
@@ -564,7 +614,7 @@ class _HomeCourseCard extends StatelessWidget {
                   width: double.infinity,
                   child: FilledButton.icon(
                     key: ValueKey('home-open-course-${enrollment.courseId}'),
-                    onPressed: onOpen,
+                    onPressed: widget.onOpen,
                     icon: Icon(
                       done ? Icons.replay_rounded : Icons.play_arrow_rounded,
                     ),

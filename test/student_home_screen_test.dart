@@ -114,6 +114,8 @@ void main() {
         ),
       ],
     );
+    expect(find.byTooltip('Perbarui beranda'), findsNothing);
+    expect(find.byType(RefreshIndicator), findsOneWidget);
     expect(tester.takeException(), isNull);
 
     final scrollable = tester.state<ScrollableState>(find.byType(Scrollable));

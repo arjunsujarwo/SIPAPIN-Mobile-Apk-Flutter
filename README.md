@@ -38,11 +38,11 @@
 
 ## Unduh & instal
 
-Build pengujian Android dan Windows tersedia pada **[GitHub Release v1.0.0](https://github.com/arjunsujarwo/SIPAPIN-Mobile-Apk-Flutter/releases/tag/v1.0.0-android-testing.1)**. Pilih berkas sesuai platform Anda.
+Build pengujian Android dan Windows tersedia pada **[GitHub Release v1.0.0 Testing 2](https://github.com/arjunsujarwo/SIPAPIN-Mobile-Apk-Flutter/releases/tag/v1.0.0-android-testing.2)**. Pilih berkas sesuai platform Anda.
 
 ### Android
 
-1. [Unduh APK SIPAPIN v1.0.0 (testing)](https://github.com/arjunsujarwo/SIPAPIN-Mobile-Apk-Flutter/releases/download/v1.0.0-android-testing.1/app-release.apk) ke perangkat Android.
+1. [Unduh APK SIPAPIN v1.0.0 (testing 2)](https://github.com/arjunsujarwo/SIPAPIN-Mobile-Apk-Flutter/releases/download/v1.0.0-android-testing.2/SIPAPIN-Android-v1.0.0-testing.2.apk) ke perangkat Android.
 2. Buka APK. Jika diminta, izinkan instalasi aplikasi dari sumber tersebut.
 3. Setelah instalasi, buka **SIPAPIN**.
 
@@ -50,7 +50,7 @@ Untuk membuat APK sendiri, lihat [Build Android](#build-android).
 
 ### Windows
 
-1. [Unduh paket Windows SIPAPIN v1.0.0 (testing)](https://github.com/arjunsujarwo/SIPAPIN-Mobile-Apk-Flutter/releases/download/v1.0.0-android-testing.1/SIPAPIN-Windows-v1.0.0-testing.zip).
+1. [Unduh paket Windows SIPAPIN v1.0.0 (testing 2)](https://github.com/arjunsujarwo/SIPAPIN-Mobile-Apk-Flutter/releases/download/v1.0.0-android-testing.2/SIPAPIN-Windows-v1.0.0-testing.2.zip).
 2. Ekstrak ZIP ke folder pilihan Anda.
 3. Jalankan `si_learning.exe` dari folder hasil ekstrak. Biarkan file dan folder pendamping tetap bersama executable.
 

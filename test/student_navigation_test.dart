@@ -14,6 +14,33 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
   group('StudentNavigationShell', () {
+    testWidgets('dashboard resolves enrolled course thumbnails', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(430, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final enrollment = _enrollmentRow('course-1', 'Analisis Sistem', 45);
+      (enrollment['courses'] as Map<String, dynamic>)['thumbnail_url'] =
+          'courses/image.png';
+      await tester.pumpWidget(
+        _testApp(
+          learningRepository: _FakeStudentLearningRepository(
+            enrollmentRows: [enrollment],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final visual = tester.widget<StudentCourseVisual>(
+        find.byType(StudentCourseVisual).first,
+      );
+      expect(visual.thumbnailUrl, 'https://example.com/signed-image');
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('enrolled course resolves its thumbnail', (tester) async {
       final enrollment = _enrollmentRow('course-1', 'Analisis Sistem', 45);
       (enrollment['courses'] as Map<String, dynamic>)['thumbnail_url'] =
@@ -28,11 +55,17 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Kursus Saya').last);
       await tester.pumpAndSettle();
-      final scroll = find.descendant(
-        of: find.byKey(const ValueKey('my-courses-list')),
-        matching: find.byType(Scrollable),
-      ).first;
-      await tester.scrollUntilVisible(find.text('Analisis Sistem'), 300, scrollable: scroll);
+      final scroll = find
+          .descendant(
+            of: find.byKey(const ValueKey('my-courses-list')),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      await tester.scrollUntilVisible(
+        find.text('Analisis Sistem'),
+        300,
+        scrollable: scroll,
+      );
       await tester.pumpAndSettle();
       final visual = tester.widget<StudentCourseVisual>(
         find.byType(StudentCourseVisual).first,
@@ -52,6 +85,7 @@ void main() {
 
       expect(find.byType(NavigationBar), findsOneWidget);
       expect(find.text('Beranda'), findsWidgets);
+      expect(find.byTooltip('Buka profil'), findsNothing);
 
       await tester.tap(
         find.descendant(
@@ -107,6 +141,32 @@ void main() {
       await tester.tap(find.text('Notifikasi'));
       await tester.pump();
       expect(find.text('Belum ada notifikasi'), findsOneWidget);
+    });
+
+    testWidgets('shows the profile photo in the desktop app bar', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1280, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        _testApp(avatarUrl: 'https://example.com/profile.png'),
+      );
+      await tester.pump();
+
+      final avatar = tester.widget<Image>(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is Image &&
+              widget.image is NetworkImage &&
+              (widget.image as NetworkImage).url ==
+                  'https://example.com/profile.png',
+        ),
+      );
+      expect(avatar.fit, BoxFit.cover);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('keeps desktop navigation usable in a short window', (
@@ -297,30 +357,33 @@ void main() {
   });
 }
 
-Widget _testApp({StudentLearningRepository? learningRepository}) =>
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider(
-          create: (_) => StudentLearningProvider(
-            learningRepository ?? _FakeStudentLearningRepository(),
-          ),
-        ),
-        ChangeNotifierProvider<CourseProvider>(
-          create: (_) => _TestCourseProvider(),
-        ),
-      ],
-      child: MaterialApp(
-        home: StudentNavigationShell(
-          profile: const UserProfile(
-            id: 'student-1',
-            nim: '12345',
-            fullName: 'Siswa Contoh',
-            role: 'user',
-            accountStatus: 'active',
-          ),
-        ),
+Widget _testApp({
+  StudentLearningRepository? learningRepository,
+  String? avatarUrl,
+}) => MultiProvider(
+  providers: [
+    ChangeNotifierProvider(
+      create: (_) => StudentLearningProvider(
+        learningRepository ?? _FakeStudentLearningRepository(),
       ),
-    );
+    ),
+    ChangeNotifierProvider<CourseProvider>(
+      create: (_) => _TestCourseProvider(),
+    ),
+  ],
+  child: MaterialApp(
+    home: StudentNavigationShell(
+      profile: UserProfile(
+        id: 'student-1',
+        nim: '12345',
+        fullName: 'Siswa Contoh',
+        role: 'user',
+        accountStatus: 'active',
+        avatarUrl: avatarUrl,
+      ),
+    ),
+  ),
+);
 
 class _TestCourseProvider extends CourseProvider {
   _TestCourseProvider()

@@ -198,6 +198,10 @@ class CourseRepository {
     }
 
     final path = storagePath.trim();
+    final uri = Uri.tryParse(path);
+    if (uri != null && (uri.scheme == 'http' || uri.scheme == 'https')) {
+      return path;
+    }
 
     try {
       debugPrint('Thumbnail bucket: course-materials');
